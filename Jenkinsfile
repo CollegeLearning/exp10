@@ -7,3 +7,12 @@ PYTHON="C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.
 }
 stages{
 stage('1.Checkout Code'){
+steps{
+checkout scm
+}
+}
+stage('2.Application Build & Test'){
+steps{
+bat 'python -m py_compile app.py'
+}
+}
