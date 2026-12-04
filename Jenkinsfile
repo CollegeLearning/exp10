@@ -12,7 +12,12 @@ checkout scm
 }
 }
 stage('2.Application Build & Test'){
-steps{
-bat 'python -m py_compile app.py'
+  steps{
+    bat 'python -m py_compile app.py'
+  }
 }
-}
+stage('3.Build & Tag Docker Image'){
+  steps{
+    bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest."
+  }
+  
